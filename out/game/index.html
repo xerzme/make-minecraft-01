@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upended Isles — a gravity-flipping voxel expedition</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Upended Isles: mine and build across two islands, flipping gravity to cross the void"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="vignette"></div>
+    <div class="hud-top">
+      <section class="panel score-panel">
+        <div class="panel-label">Expedition</div>
+        <div class="shard-total"><span id="shard-total">0</span><span class="shard-goal">/ 10 shards</span></div>
+        <div class="shard-split">
+          <span class="chip glimmer"><i></i>Glimmer <b id="glimmer-count">0</b><em>/ 5 · high isle</em></span>
+          <span class="chip ember"><i></i>Ember <b id="ember-count">0</b><em>/ 5 · deep isle</em></span>
+        </div>
+        <div id="hint" class="hint">Find the shards</div>
+      </section>
+
+      <section class="panel status-panel">
+        <div id="timer" class="timer">00:00</div>
+        <div id="gravity" class="gravity down"><span class="arrow">▼</span><span id="gravity-label">GRAVITY DOWN</span></div>
+        <div class="flip-row"><span class="flip-label">Flip</span><div class="meter"><i id="flip-fill"></i></div><kbd>F</kbd></div>
+      </section>
+    </div>
+
+    <div class="crosshair">
+      <span class="bar horizontal"></span>
+      <span class="bar vertical"></span>
+      <em id="target-name"></em>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="toast" class="toast"></div>
+      <div id="hotbar" class="hotbar"></div>
+      <div id="capture" class="capture">Click to capture the mouse · Esc pauses</div>
+    </div>
+
+    <div id="void-warning" class="void-warning">FLIP BACK</div>
+  </div>
+
+  <div id="title" class="overlay title-overlay">
+    <div class="title-card">
+      <p class="eyebrow">A voxel expedition in two skies</p>
+      <h1>Upended<br><span>Isles</span></h1>
+      <p class="lede">One isle hangs beneath the other, mirrored across the dark. Flip gravity to fall upward and walk its underside — then flip back before the void forgets you.</p>
+      <div class="goal">
+        <div class="goal-item"><i class="dot glimmer"></i><span><b>5 Glimmer</b> shards grow on the high isle</span></div>
+        <div class="goal-item"><i class="dot ember"></i><span><b>5 Ember</b> shards sleep in the deep isle</span></div>
+      </div>
+      <div class="keys">
+        <span><kbd>W A S D</kbd> walk</span>
+        <span><kbd>Space</kbd> jump</span>
+        <span><kbd>F</kbd> flip gravity</span>
+        <span><kbd>Mouse</kbd> look</span>
+        <span><kbd>Left</kbd> mine</span>
+        <span><kbd>Right</kbd> build</span>
+        <span><kbd>1–5</kbd> blocks</span>
+        <span><kbd>Esc</kbd> pause</span>
+      </div>
+      <p class="rule">Miss the far isle and the void takes you.</p>
+      <p class="prompt">Press <kbd>Enter</kbd> to begin</p>
+      <p id="best-line" class="best">No expedition logged yet</p>
+    </div>
+    <p class="credit">An original game · two skies, one twist</p>
+  </div>
+
+  <div id="pause" class="overlay pause-overlay hidden">
+    <div class="end-card">
+      <p class="eyebrow">Held between the skies</p>
+      <h2>Suspended</h2>
+      <p class="end-copy">The dust keeps drifting, but you do not.</p>
+      <p class="end-prompt">Press <kbd>Esc</kbd> to keep climbing</p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay end-overlay hidden">
+    <div class="end-card">
+      <p class="eyebrow">Expedition report</p>
+      <h2 id="end-heading">The void took you</h2>
+      <p id="end-copy" class="end-copy"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <p id="end-prompt" class="end-prompt"></p>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
